@@ -4,6 +4,8 @@ A browser-based **rail-shooter typing game** for kids who are just learning to t
 
 Built as an open-source entry for **[poidh bounty #1573](https://poidh.xyz/base/bounty/1573)** on Base.
 
+**Live demo:** https://young1lin.github.io/poidh-base-bounties/1573/
+
 ## Play locally
 
 ```bash

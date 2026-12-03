@@ -4,7 +4,7 @@ Creative web app for [poidh bounty #1571](https://poidh.xyz/base/bounty/1571): q
 
 ## Live app
 
-(durable public URL pending — do not use expired or region-blocked Vercel preview links)
+https://young1lin.github.io/poidh-base-bounties/1571/
 
 ## Metrics
 

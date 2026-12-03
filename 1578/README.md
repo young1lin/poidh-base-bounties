@@ -4,7 +4,7 @@ A single-page guide to [Tacit](https://tacit.finance): confidential assets on Bi
 
 Built for [poidh bounty #1578](https://poidh.xyz/base/bounty/1578) on Base.
 
-**Live demo:** (durable public URL pending — do not use expired or region-blocked Vercel preview links)
+**Live demo:** https://young1lin.github.io/poidh-base-bounties/1578/
 
 ## Run locally
 
