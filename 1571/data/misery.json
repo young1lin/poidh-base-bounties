@@ -1,0 +1,737 @@
+{
+  "generatedAt": "2026-12-03T07:26:56.316699Z",
+  "startSeason": 2000,
+  "methodology": {
+    "name": "Aggregate Misery Units (AMU)",
+    "summary": "Weighted sum of painful losses since 2000, plus Hope Tax for false-dawn seasons, using nflverse spreads for favorite-collapses.",
+    "weights": [
+      "Playoff round multipliers (Wild Card through Super Bowl)",
+      "Favorite losses weighted by closing spread",
+      "Division rivalry and late-season stakes",
+      "Thanksgiving games (Thursday in November)",
+      "Hope Tax when hot starts miss the playoffs"
+    ]
+  },
+  "sources": [
+    {
+      "name": "nflverse nfldata games.csv",
+      "url": "https://github.com/nflverse/nfldata/blob/master/poidh-base-bounties/1571/data/games.csv",
+      "fields": "scores, spreads, game type, division flags, dates"
+    },
+    {
+      "name": "Pro-Football-Reference (context)",
+      "url": "https://www.pro-football-reference.com/teams/dal/index.htm",
+      "fields": "Franchise history cross-check"
+    }
+  ],
+  "cowboys": {
+    "rankAmongNfl": 12,
+    "nflTeamCount": 32,
+    "totalMisery": 5101.9,
+    "components": {
+      "reg_loss_pain": 4243.3,
+      "playoff_heartbreak": 396.7,
+      "rivalry_sting": 1943.5,
+      "thanksgiving_trauma": 377.3,
+      "favorite_chokes": 2592.9,
+      "hope_tax": 431.9
+    },
+    "topPainGames": [
+      {
+        "gameId": "2004_15_DAL_PHI",
+        "season": 2004,
+        "week": 15,
+        "opponent": "PHI",
+        "opponentName": "Philadelphia Eagles",
+        "pain": 55.6,
+        "tags": [
+          "favorite-collapse",
+          "heavy-favorite-loss",
+          "division-rival",
+          "late-season-stakes"
+        ],
+        "score": "7-12 (away)",
+        "gameday": "2004-12-19"
+      },
+      {
+        "gameId": "2013_17_PHI_DAL",
+        "season": 2013,
+        "week": 17,
+        "opponent": "PHI",
+        "opponentName": "Philadelphia Eagles",
+        "pain": 55.2,
+        "tags": [
+          "nail-biter",
+          "favorite-collapse",
+          "heavy-favorite-loss",
+          "division-rival",
+          "late-season-stakes"
+        ],
+        "score": "22-24 (home)",
+        "gameday": "2013-12-29"
+      },
+      {
+        "gameId": "2007_19_NYG_DAL",
+        "season": 2007,
+        "week": 19,
+        "opponent": "NYG",
+        "opponentName": "New York Giants",
+        "pain": 52.2,
+        "tags": [
+          "playoff-div",
+          "division-rival"
+        ],
+        "score": "17-21 (home)",
+        "gameday": "2008-01-13"
+      },
+      {
+        "gameId": "2018_19_DAL_LA",
+        "season": 2018,
+        "week": 19,
+        "opponent": "LA",
+        "opponentName": "Los Angeles Rams",
+        "pain": 50.2,
+        "tags": [
+          "playoff-div",
+          "favorite-collapse",
+          "heavy-favorite-loss"
+        ],
+        "score": "22-30 (away)",
+        "gameday": "2019-01-12"
+      },
+      {
+        "gameId": "2001_08_DAL_NYG",
+        "season": 2001,
+        "week": 8,
+        "opponent": "NYG",
+        "opponentName": "New York Giants",
+        "pain": 48.9,
+        "tags": [
+          "nail-biter",
+          "favorite-collapse",
+          "heavy-favorite-loss",
+          "division-rival"
+        ],
+        "score": "24-27 (away)",
+        "gameday": "2001-11-04"
+      },
+      {
+        "gameId": "2016_19_GB_DAL",
+        "season": 2016,
+        "week": 19,
+        "opponent": "GB",
+        "opponentName": "Green Bay Packers",
+        "pain": 48.6,
+        "tags": [
+          "nail-biter",
+          "playoff-div"
+        ],
+        "score": "31-34 (home)",
+        "gameday": "2017-01-15"
+      },
+      {
+        "gameId": "2002_17_DAL_WAS",
+        "season": 2002,
+        "week": 17,
+        "opponent": "WAS",
+        "opponentName": "Washington Commanders",
+        "pain": 47.6,
+        "tags": [
+          "favorite-collapse",
+          "heavy-favorite-loss",
+          "division-rival",
+          "late-season-stakes"
+        ],
+        "score": "14-20 (away)",
+        "gameday": "2002-12-29"
+      },
+      {
+        "gameId": "2007_17_DAL_WAS",
+        "season": 2007,
+        "week": 17,
+        "opponent": "WAS",
+        "opponentName": "Washington Commanders",
+        "pain": 47.3,
+        "tags": [
+          "blowout",
+          "favorite-collapse",
+          "heavy-favorite-loss",
+          "division-rival",
+          "late-season-stakes"
+        ],
+        "score": "6-27 (away)",
+        "gameday": "2007-12-30"
+      },
+      {
+        "gameId": "2024_18_WAS_DAL",
+        "season": 2024,
+        "week": 18,
+        "opponent": "WAS",
+        "opponentName": "Washington Commanders",
+        "pain": 46.6,
+        "tags": [
+          "favorite-collapse",
+          "heavy-favorite-loss",
+          "division-rival",
+          "late-season-stakes"
+        ],
+        "score": "19-23 (home)",
+        "gameday": "2025-01-05"
+      },
+      {
+        "gameId": "2001_11_DEN_DAL",
+        "season": 2001,
+        "week": 11,
+        "opponent": "DEN",
+        "opponentName": "Denver Broncos",
+        "pain": 46.3,
+        "tags": [
+          "nail-biter",
+          "favorite-collapse",
+          "heavy-favorite-loss",
+          "thanksgiving-trauma"
+        ],
+        "score": "24-26 (home)",
+        "gameday": "2001-11-22"
+      },
+      {
+        "gameId": "2026_12_PHI_DAL",
+        "season": 2026,
+        "week": 12,
+        "opponent": "PHI",
+        "opponentName": "Philadelphia Eagles",
+        "pain": 45.5,
+        "tags": [
+          "nail-biter",
+          "division-rival",
+          "thanksgiving-trauma",
+          "cowboys-thanksgiving-rival"
+        ],
+        "score": "38-39 (home)",
+        "gameday": "2026-11-26"
+      },
+      {
+        "gameId": "2001_03_DAL_PHI",
+        "season": 2001,
+        "week": 3,
+        "opponent": "PHI",
+        "opponentName": "Philadelphia Eagles",
+        "pain": 45.0,
+        "tags": [
+          "blowout",
+          "favorite-collapse",
+          "heavy-favorite-loss",
+          "division-rival"
+        ],
+        "score": "18-40 (away)",
+        "gameday": "2001-09-30"
+      }
+    ],
+    "rivalPainBreakdown": {
+      "PHI": 915.0,
+      "WAS": 449.4,
+      "NYG": 580.0
+    }
+  },
+  "nflRankings": [
+    {
+      "abbr": "CLE",
+      "name": "Cleveland Browns",
+      "totalMisery": 6651.7,
+      "miseryPerSeason": 246.4,
+      "components": {
+        "reg_loss_pain": 6139.3,
+        "playoff_heartbreak": 153.6,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 103.8,
+        "favorite_chokes": 5114.4,
+        "hope_tax": 297.7
+      }
+    },
+    {
+      "abbr": "WAS",
+      "name": "Washington Commanders",
+      "totalMisery": 6433.0,
+      "miseryPerSeason": 238.3,
+      "components": {
+        "reg_loss_pain": 5912.0,
+        "playoff_heartbreak": 267.5,
+        "rivalry_sting": 3197.0,
+        "thanksgiving_trauma": 273.5,
+        "favorite_chokes": 4597.3,
+        "hope_tax": 253.5
+      }
+    },
+    {
+      "abbr": "DET",
+      "name": "Detroit Lions",
+      "totalMisery": 6215.8,
+      "miseryPerSeason": 230.2,
+      "components": {
+        "reg_loss_pain": 5596.0,
+        "playoff_heartbreak": 291.0,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 626.7,
+        "favorite_chokes": 4689.0,
+        "hope_tax": 261.8
+      }
+    },
+    {
+      "abbr": "NYG",
+      "name": "New York Giants",
+      "totalMisery": 5939.7,
+      "miseryPerSeason": 220.0,
+      "components": {
+        "reg_loss_pain": 5377.1,
+        "playoff_heartbreak": 364.5,
+        "rivalry_sting": 2654.9,
+        "thanksgiving_trauma": 217.3,
+        "favorite_chokes": 4211.2,
+        "hope_tax": 198.2
+      }
+    },
+    {
+      "abbr": "NYJ",
+      "name": "New York Jets",
+      "totalMisery": 5921.9,
+      "miseryPerSeason": 219.3,
+      "components": {
+        "reg_loss_pain": 5313.0,
+        "playoff_heartbreak": 328.0,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 218.2,
+        "favorite_chokes": 4427.8,
+        "hope_tax": 280.9
+      }
+    },
+    {
+      "abbr": "ARI",
+      "name": "Arizona Cardinals",
+      "totalMisery": 5918.3,
+      "miseryPerSeason": 219.2,
+      "components": {
+        "reg_loss_pain": 5346.3,
+        "playoff_heartbreak": 278.7,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 73.5,
+        "favorite_chokes": 4524.4,
+        "hope_tax": 293.3
+      }
+    },
+    {
+      "abbr": "JAX",
+      "name": "Jacksonville Jaguars",
+      "totalMisery": 5610.4,
+      "miseryPerSeason": 207.8,
+      "components": {
+        "reg_loss_pain": 5127.7,
+        "playoff_heartbreak": 263.0,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 23.7,
+        "favorite_chokes": 4122.5,
+        "hope_tax": 219.7
+      }
+    },
+    {
+      "abbr": "CAR",
+      "name": "Carolina Panthers",
+      "totalMisery": 5392.4,
+      "miseryPerSeason": 199.7,
+      "components": {
+        "reg_loss_pain": 4612.6,
+        "playoff_heartbreak": 554.6,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 70.6,
+        "favorite_chokes": 3737.1,
+        "hope_tax": 225.2
+      }
+    },
+    {
+      "abbr": "SF",
+      "name": "San Francisco 49ers",
+      "totalMisery": 5367.5,
+      "miseryPerSeason": 198.8,
+      "components": {
+        "reg_loss_pain": 4344.7,
+        "playoff_heartbreak": 813.4,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 71.1,
+        "favorite_chokes": 3402.2,
+        "hope_tax": 209.4
+      }
+    },
+    {
+      "abbr": "HOU",
+      "name": "Houston Texans",
+      "totalMisery": 5159.9,
+      "miseryPerSeason": 191.1,
+      "components": {
+        "reg_loss_pain": 4568.5,
+        "playoff_heartbreak": 406.8,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 51.8,
+        "favorite_chokes": 3933.8,
+        "hope_tax": 184.6
+      }
+    },
+    {
+      "abbr": "CHI",
+      "name": "Chicago Bears",
+      "totalMisery": 5137.7,
+      "miseryPerSeason": 190.3,
+      "components": {
+        "reg_loss_pain": 4485.8,
+        "playoff_heartbreak": 389.6,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 140.4,
+        "favorite_chokes": 3750.6,
+        "hope_tax": 262.3
+      }
+    },
+    {
+      "abbr": "DAL",
+      "name": "Dallas Cowboys",
+      "totalMisery": 5101.9,
+      "miseryPerSeason": 189.0,
+      "components": {
+        "reg_loss_pain": 4243.3,
+        "playoff_heartbreak": 396.7,
+        "rivalry_sting": 1943.5,
+        "thanksgiving_trauma": 377.3,
+        "favorite_chokes": 2592.9,
+        "hope_tax": 431.9
+      }
+    },
+    {
+      "abbr": "CIN",
+      "name": "Cincinnati Bengals",
+      "totalMisery": 5053.1,
+      "miseryPerSeason": 187.2,
+      "components": {
+        "reg_loss_pain": 4430.3,
+        "playoff_heartbreak": 445.9,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 169.0,
+        "favorite_chokes": 3503.8,
+        "hope_tax": 177.0
+      }
+    },
+    {
+      "abbr": "TEN",
+      "name": "Tennessee Titans",
+      "totalMisery": 5010.2,
+      "miseryPerSeason": 185.6,
+      "components": {
+        "reg_loss_pain": 4313.3,
+        "playoff_heartbreak": 489.2,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 129.0,
+        "favorite_chokes": 3245.1,
+        "hope_tax": 181.7
+      }
+    },
+    {
+      "abbr": "MIA",
+      "name": "Miami Dolphins",
+      "totalMisery": 4914.6,
+      "miseryPerSeason": 182.0,
+      "components": {
+        "reg_loss_pain": 4504.9,
+        "playoff_heartbreak": 236.0,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 108.1,
+        "favorite_chokes": 3414.2,
+        "hope_tax": 173.6
+      }
+    },
+    {
+      "abbr": "BUF",
+      "name": "Buffalo Bills",
+      "totalMisery": 4832.7,
+      "miseryPerSeason": 179.0,
+      "components": {
+        "reg_loss_pain": 4107.2,
+        "playoff_heartbreak": 434.5,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 62.6,
+        "favorite_chokes": 3043.5,
+        "hope_tax": 232.0
+      }
+    },
+    {
+      "abbr": "ATL",
+      "name": "Atlanta Falcons",
+      "totalMisery": 4826.6,
+      "miseryPerSeason": 178.8,
+      "components": {
+        "reg_loss_pain": 4234.3,
+        "playoff_heartbreak": 422.7,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 234.6,
+        "favorite_chokes": 3187.3,
+        "hope_tax": 169.6
+      }
+    },
+    {
+      "abbr": "TB",
+      "name": "Tampa Bay Buccaneers",
+      "totalMisery": 4775.8,
+      "miseryPerSeason": 176.9,
+      "components": {
+        "reg_loss_pain": 4359.9,
+        "playoff_heartbreak": 258.7,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 72.7,
+        "favorite_chokes": 2934.9,
+        "hope_tax": 157.2
+      }
+    },
+    {
+      "abbr": "KC",
+      "name": "Kansas City Chiefs",
+      "totalMisery": 4332.8,
+      "miseryPerSeason": 160.5,
+      "components": {
+        "reg_loss_pain": 3595.2,
+        "playoff_heartbreak": 619.2,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 138.3,
+        "favorite_chokes": 2362.2,
+        "hope_tax": 118.4
+      }
+    },
+    {
+      "abbr": "MIN",
+      "name": "Minnesota Vikings",
+      "totalMisery": 4249.5,
+      "miseryPerSeason": 157.4,
+      "components": {
+        "reg_loss_pain": 3530.2,
+        "playoff_heartbreak": 504.7,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 25.1,
+        "favorite_chokes": 2517.7,
+        "hope_tax": 150.5
+      }
+    },
+    {
+      "abbr": "PHI",
+      "name": "Philadelphia Eagles",
+      "totalMisery": 4222.8,
+      "miseryPerSeason": 156.4,
+      "components": {
+        "reg_loss_pain": 3211.8,
+        "playoff_heartbreak": 974.6,
+        "rivalry_sting": 1563.2,
+        "thanksgiving_trauma": 20.9,
+        "favorite_chokes": 1998.2,
+        "hope_tax": 36.5
+      }
+    },
+    {
+      "abbr": "IND",
+      "name": "Indianapolis Colts",
+      "totalMisery": 4180.6,
+      "miseryPerSeason": 154.8,
+      "components": {
+        "reg_loss_pain": 3415.2,
+        "playoff_heartbreak": 661.0,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 116.3,
+        "favorite_chokes": 2607.2,
+        "hope_tax": 104.4
+      }
+    },
+    {
+      "abbr": "DEN",
+      "name": "Denver Broncos",
+      "totalMisery": 4087.5,
+      "miseryPerSeason": 151.4,
+      "components": {
+        "reg_loss_pain": 3448.9,
+        "playoff_heartbreak": 519.5,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 18.6,
+        "favorite_chokes": 2229.6,
+        "hope_tax": 119.2
+      }
+    },
+    {
+      "abbr": "SEA",
+      "name": "Seattle Seahawks",
+      "totalMisery": 4064.7,
+      "miseryPerSeason": 150.5,
+      "components": {
+        "reg_loss_pain": 3265.8,
+        "playoff_heartbreak": 713.5,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 128.7,
+        "favorite_chokes": 2360.3,
+        "hope_tax": 85.4
+      }
+    },
+    {
+      "abbr": "NO",
+      "name": "New Orleans Saints",
+      "totalMisery": 3916.6,
+      "miseryPerSeason": 145.1,
+      "components": {
+        "reg_loss_pain": 3401.2,
+        "playoff_heartbreak": 415.8,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 117.8,
+        "favorite_chokes": 1945.0,
+        "hope_tax": 99.5
+      }
+    },
+    {
+      "abbr": "BAL",
+      "name": "Baltimore Ravens",
+      "totalMisery": 3908.6,
+      "miseryPerSeason": 144.8,
+      "components": {
+        "reg_loss_pain": 3178.8,
+        "playoff_heartbreak": 675.4,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 119.1,
+        "favorite_chokes": 2089.8,
+        "hope_tax": 54.4
+      }
+    },
+    {
+      "abbr": "GB",
+      "name": "Green Bay Packers",
+      "totalMisery": 3659.9,
+      "miseryPerSeason": 135.6,
+      "components": {
+        "reg_loss_pain": 2706.1,
+        "playoff_heartbreak": 898.9,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 162.9,
+        "favorite_chokes": 1769.6,
+        "hope_tax": 55.0
+      }
+    },
+    {
+      "abbr": "NE",
+      "name": "New England Patriots",
+      "totalMisery": 3352.0,
+      "miseryPerSeason": 124.1,
+      "components": {
+        "reg_loss_pain": 2372.5,
+        "playoff_heartbreak": 926.7,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 70.6,
+        "favorite_chokes": 1485.6,
+        "hope_tax": 52.8
+      }
+    },
+    {
+      "abbr": "PIT",
+      "name": "Pittsburgh Steelers",
+      "totalMisery": 3343.6,
+      "miseryPerSeason": 123.8,
+      "components": {
+        "reg_loss_pain": 2603.5,
+        "playoff_heartbreak": 740.1,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 72.5,
+        "favorite_chokes": 1688.1,
+        "hope_tax": 0.0
+      }
+    },
+    {
+      "abbr": "LAC",
+      "name": "Los Angeles Chargers",
+      "totalMisery": 1662.8,
+      "miseryPerSeason": 61.6,
+      "components": {
+        "reg_loss_pain": 1438.6,
+        "playoff_heartbreak": 163.2,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 25.1,
+        "favorite_chokes": 861.4,
+        "hope_tax": 0.0
+      }
+    },
+    {
+      "abbr": "LA",
+      "name": "Los Angeles Rams",
+      "totalMisery": 1624.4,
+      "miseryPerSeason": 60.2,
+      "components": {
+        "reg_loss_pain": 1262.4,
+        "playoff_heartbreak": 339.3,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 0.0,
+        "favorite_chokes": 786.9,
+        "hope_tax": 22.7
+      }
+    },
+    {
+      "abbr": "LV",
+      "name": "Las Vegas Raiders",
+      "totalMisery": 1567.8,
+      "miseryPerSeason": 58.1,
+      "components": {
+        "reg_loss_pain": 1480.4,
+        "playoff_heartbreak": 33.0,
+        "rivalry_sting": 0.0,
+        "thanksgiving_trauma": 50.6,
+        "favorite_chokes": 1197.1,
+        "hope_tax": 54.4
+      }
+    }
+  ],
+  "crossSport": [
+    {
+      "league": "NFL",
+      "team": "Dallas Cowboys",
+      "metricNote": "Computed AMU (this app)",
+      "score": 5101.9,
+      "source": "nflverse games.csv pipeline"
+    },
+    {
+      "league": "NFL",
+      "team": "Detroit Lions",
+      "metricNote": "Computed AMU",
+      "score": 6215.8,
+      "source": "nflverse games.csv pipeline"
+    },
+    {
+      "league": "NFL",
+      "team": "Buffalo Bills",
+      "metricNote": "Computed AMU",
+      "score": 4832.7,
+      "source": "nflverse games.csv pipeline"
+    },
+    {
+      "league": "NBA",
+      "team": "Phoenix Suns",
+      "metricNote": "Title drought index (0 titles, est. 56 seasons)",
+      "score": 420.0,
+      "source": "Basketball-Reference franchise index"
+    },
+    {
+      "league": "NBA",
+      "team": "Los Angeles Clippers",
+      "metricNote": "Title drought index",
+      "score": 405.0,
+      "source": "Basketball-Reference franchise index"
+    },
+    {
+      "league": "MLB",
+      "team": "San Diego Padres",
+      "metricNote": "Title drought index (0 WS titles)",
+      "score": 390.0,
+      "source": "Baseball-Reference franchise history"
+    },
+    {
+      "league": "NHL",
+      "team": "San Jose Sharks",
+      "metricNote": "Title drought index (0 Stanley Cups)",
+      "score": 375.0,
+      "source": "NHL.com / Hockey-Reference franchise records"
+    }
+  ]
+}

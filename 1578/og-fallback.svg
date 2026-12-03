@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b12"/>
+      <stop offset="100%" stop-color="#0f1a2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <text x="56" y="80" fill="#22d3a8" font-family="system-ui,sans-serif" font-size="28" font-weight="600">tacit · one-page guide</text>
+  <text x="1144" y="80" text-anchor="end" fill="#627eea" font-family="system-ui,sans-serif" font-size="22">poidh bounty</text>
+  <text x="1144" y="130" text-anchor="end" fill="#f7931a" font-family="system-ui,sans-serif" font-size="48" font-weight="700">#1578</text>
+  <text x="56" y="280" fill="#e8ecf4" font-family="system-ui,sans-serif" font-size="46" font-weight="700">Confidential assets &amp; private DeFi</text>
+  <text x="56" y="340" fill="#8b9bb8" font-family="system-ui,sans-serif" font-size="24">Bitcoin · Ethereum · Tacit chain zk-rollup</text>
+</svg>
