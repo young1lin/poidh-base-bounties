@@ -12,7 +12,8 @@ export function useGameLoop() {
       const delta = Math.min(48, now - lastFrame.current);
       lastFrame.current = now;
       game.tick(delta, now);
-      if (game.snapshot.phase === "playing") bump((n) => n + 1);
+      const celebrating = game.snapshot.waveTransitionEndsAt > now;
+      if (game.snapshot.phase === "playing" || celebrating) bump((n) => n + 1);
       frameId = requestAnimationFrame(loop);
     };
     frameId = requestAnimationFrame(loop);
@@ -27,7 +28,7 @@ export function useGameLoop() {
         if (ev.key === " " && phase === "menu") ev.preventDefault();
         if (phase === "playing") {
           ev.preventDefault();
-          game.handleKey(ev.key);
+          game.handleKey(ev.key, performance.now());
           bump((n) => n + 1);
         }
       }

@@ -12,6 +12,8 @@ export const dangerZ = 0.92;
 /** First snake appears partway down the lane so kids see it right away. */
 export const firstSnakeProgress = 0.52;
 
+const waveCelebrateMs = 850;
+
 let nextSnakeId = 1;
 
 export type GamePhase = "menu" | "playing" | "paused" | "gameover" | "victory";
@@ -40,6 +42,12 @@ export type GameSnapshot = {
   message: string | null;
   powerFreezeUntil: number;
   streakBest: number;
+  /** Kid-friendly wave-clear overlay until this timestamp (ms). */
+  waveTransitionEndsAt: number;
+  waveTransitionCleared: number;
+  /** Brief "+pts" / sparkles after defeating a snake. */
+  hitFlashUntil: number;
+  lastDefeatPoints: number;
 };
 
 export type GameActions = {
@@ -48,7 +56,7 @@ export type GameActions = {
   resume: () => void;
   reset: () => void;
   tick: (deltaMs: number, now: number) => void;
-  handleKey: (key: string) => void;
+  handleKey: (key: string, now: number) => void;
 };
 
 function mulberry32(seed: number) {
@@ -67,7 +75,6 @@ function snakesNeeded(wave: number): number {
 export function createGame(seed = Date.now()): { snapshot: GameSnapshot } & GameActions {
   const random = mulberry32(seed);
   let spawnTimer = 0;
-  let waveTimer = 0;
   let spawnedThisWave = 0;
   let defeatedThisWave = 0;
 
@@ -83,6 +90,10 @@ export function createGame(seed = Date.now()): { snapshot: GameSnapshot } & Game
     message: null,
     powerFreezeUntil: 0,
     streakBest: 0,
+    waveTransitionEndsAt: 0,
+    waveTransitionCleared: 0,
+    hitFlashUntil: 0,
+    lastDefeatPoints: 0,
   };
 
   function spawnSnake(now: number, initialProgress = 0) {
@@ -104,22 +115,25 @@ export function createGame(seed = Date.now()): { snapshot: GameSnapshot } & Game
     spawnedThisWave += 1;
     if (snake.isBoss) {
       snapshot.message = "Boss snake! Type the whole phrase!";
-      snapshot.powerFreezeUntil = now + 1200;
+      snapshot.powerFreezeUntil = now + 900;
     }
   }
 
-  function defeatSnake(id: number) {
+  function defeatSnake(id: number, now: number) {
     const index = snapshot.snakes.findIndex((s) => s.id === id);
     if (index === -1) return;
     const snake = snapshot.snakes[index]!;
     snapshot.snakes.splice(index, 1);
-    const points =
+    const base =
       snake.word.replace(/\s/g, "").length * 10 + (snake.isBoss ? 80 : 0);
-    snapshot.score += points + snapshot.combo * 5;
+    const points = base + snapshot.combo * 5;
+    snapshot.score += points;
     snapshot.combo += 1;
     snapshot.streakBest = Math.max(snapshot.streakBest, snapshot.combo);
     defeatedThisWave += 1;
     snapshot.lastHitId = id;
+    snapshot.lastDefeatPoints = points;
+    snapshot.hitFlashUntil = now + 420;
     snapshot.message = snake.isBoss
       ? "Boss defeated! You rock!"
       : "Nice typing!";
@@ -134,23 +148,38 @@ export function createGame(seed = Date.now()): { snapshot: GameSnapshot } & Game
     }
   }
 
-  function advanceWave() {
+  function beginNextWave(now: number) {
     if (snapshot.wave >= 15) {
       snapshot.phase = "victory";
       snapshot.message = "You beat all the waves! Typing champion!";
       return;
     }
-    snapshot.wave += 1;
+    const next = snapshot.wave + 1;
+    snapshot.wave = next;
     defeatedThisWave = 0;
     spawnedThisWave = 0;
-    spawnTimer = 0;
-    waveTimer = 0;
-    const tier = tierForWave(snapshot.wave);
+    spawnTimer = spawnIntervalMs(next) * 0.65;
+    snapshot.typed = "";
+    const tier = tierForWave(next);
     snapshot.message =
       tier === "letters"
-        ? "New wave: single letters only!"
-        : `Wave ${snapshot.wave}! Words getting bigger!`;
-    snapshot.powerFreezeUntil = Date.now() + 1500;
+        ? `Wave ${next}! Type the letters!`
+        : `Wave ${next}! Words getting bigger!`;
+    spawnSnake(now, firstSnakeProgress);
+  }
+
+  function startWaveCelebration(now: number) {
+    snapshot.waveTransitionCleared = snapshot.wave;
+    snapshot.waveTransitionEndsAt = now + waveCelebrateMs;
+    snapshot.message = `Wave ${snapshot.wave} clear!`;
+  }
+
+  function maybeFinishCelebration(now: number) {
+    if (snapshot.waveTransitionEndsAt <= 0) return false;
+    if (now < snapshot.waveTransitionEndsAt) return true;
+    snapshot.waveTransitionEndsAt = 0;
+    beginNextWave(now);
+    return false;
   }
 
   return {
@@ -168,12 +197,16 @@ export function createGame(seed = Date.now()): { snapshot: GameSnapshot } & Game
         message: "Look at the snake — type the letter on your keyboard!",
         powerFreezeUntil: 0,
         streakBest: 0,
+        waveTransitionEndsAt: 0,
+        waveTransitionCleared: 0,
+        hitFlashUntil: 0,
+        lastDefeatPoints: 0,
       });
       spawnTimer = 0;
-      waveTimer = 0;
       spawnedThisWave = 0;
       defeatedThisWave = 0;
-      spawnSnake(Date.now(), firstSnakeProgress);
+      const now = Date.now();
+      spawnSnake(now, firstSnakeProgress);
     },
     pause() {
       if (snapshot.phase === "playing") snapshot.phase = "paused";
@@ -185,9 +218,14 @@ export function createGame(seed = Date.now()): { snapshot: GameSnapshot } & Game
       snapshot.phase = "menu";
       snapshot.snakes = [];
       snapshot.typed = "";
+      snapshot.waveTransitionEndsAt = 0;
     },
     tick(deltaMs: number, now: number) {
       if (snapshot.phase !== "playing") return;
+
+      if (maybeFinishCelebration(now)) {
+        return;
+      }
 
       const frozen = now < snapshot.powerFreezeUntil;
       const speed = frozen ? 0 : snakeSpeed(snapshot.wave);
@@ -220,19 +258,18 @@ export function createGame(seed = Date.now()): { snapshot: GameSnapshot } & Game
         }
       }
 
+      const need = snakesNeeded(snapshot.wave);
       if (
-        defeatedThisWave >= snakesNeeded(snapshot.wave) &&
-        snapshot.snakes.length === 0
+        defeatedThisWave >= need &&
+        snapshot.snakes.length === 0 &&
+        snapshot.waveTransitionEndsAt === 0
       ) {
-        waveTimer += deltaMs;
-        if (waveTimer > 1200) {
-          waveTimer = 0;
-          advanceWave();
-        }
+        startWaveCelebration(now);
       }
     },
-    handleKey(key: string) {
+    handleKey(key: string, now: number) {
       if (snapshot.phase !== "playing") return;
+      if (snapshot.waveTransitionEndsAt > now) return;
       if (key === "Escape") {
         snapshot.phase = "paused";
         return;
@@ -255,7 +292,7 @@ export function createGame(seed = Date.now()): { snapshot: GameSnapshot } & Game
       }
       if (match) {
         if (snapshot.typed === match.word.toLowerCase()) {
-          defeatSnake(match.id);
+          defeatSnake(match.id, now);
           snapshot.typed = "";
         }
       } else {
@@ -287,4 +324,8 @@ export function primaryTarget(
   }
   if (snakes.length === 0) return undefined;
   return snakes.reduce((a, b) => (a.z > b.z ? a : b));
+}
+
+export function isWaveCelebrating(snapshot: GameSnapshot, now = Date.now()): boolean {
+  return snapshot.waveTransitionEndsAt > now;
 }
