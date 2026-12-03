@@ -78,8 +78,9 @@ export function tierLabel(tier: WordTier): string {
   }
 }
 
+/** Progress units per second along the lane (0 = horizon, 1 = danger line). */
 export function snakeSpeed(wave: number): number {
-  return 28 + Math.min(wave * 3, 45);
+  return 0.055 + Math.min(wave, 15) * 0.004;
 }
 
 export function spawnIntervalMs(wave: number): number {
