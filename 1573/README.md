@@ -9,18 +9,20 @@ Built as an open-source entry for **[poidh bounty #1573](https://poidh.xyz/base/
 ## Play locally
 
 ```bash
+cd 1573
 npm install
 npm run dev
 ```
 
 Open the URL Vite prints (default port **43123**).
 
-## Build
+## Build for GitHub Pages
 
 ```bash
 npm run build
-npm run preview
 ```
+
+This emits static files into `1573/` (base path `/poidh-base-bounties/1573/`).
 
 ## Game design
 
