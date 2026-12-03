@@ -126,9 +126,11 @@ function drawSnake(
 type Props = {
   snapshot: GameSnapshot;
   showHud: boolean;
+  /** Bumps each frame while playing so canvas redraws (engine mutates snapshot in place). */
+  renderSerial: number;
 };
 
-export function GameCanvas({ snapshot, showHud }: Props) {
+export function GameCanvas({ snapshot, showHud, renderSerial }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -243,7 +245,7 @@ export function GameCanvas({ snapshot, showHud }: Props) {
       ctx.textAlign = "center";
       ctx.fillText(display, w / 2, 42);
     }
-  }, [snapshot, showHud]);
+  }, [snapshot, showHud, renderSerial]);
 
   return (
     <canvas

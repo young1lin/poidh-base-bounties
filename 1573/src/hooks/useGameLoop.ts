@@ -3,7 +3,7 @@ import { createGame } from "../game/engine";
 
 export function useGameLoop() {
   const game = useMemo(() => createGame(), []);
-  const [, bump] = useState(0);
+  const [renderSerial, bump] = useState(0);
   const lastFrame = useRef(performance.now());
 
   useEffect(() => {
@@ -38,6 +38,7 @@ export function useGameLoop() {
 
   return {
     snapshot: game.snapshot,
+    renderSerial,
     actions: {
       start: () => {
         game.start();

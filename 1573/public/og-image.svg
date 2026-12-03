@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <text x="80" y="120" fill="#86efac" font-family="Segoe UI, sans-serif" font-size="28" font-weight="600">
+    poidh bounty #1573
+  </text>
+  <text x="80" y="220" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="72" font-weight="800">
+    Snake Type Battle
+  </text>
+  <text x="80" y="290" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="36">
+    A kid-friendly rail-shooter typing game
+  </text>
+  <text x="80" y="360" fill="#fde047" font-family="Segoe UI, sans-serif" font-size="26">
+    https://poidh.xyz/base/bounty/1573
+  </text>
+  <g transform="translate(780, 180)">
+    <ellipse cx="40" cy="120" rx="45" ry="38" fill="#22c55e"/>
+    <ellipse cx="110" cy="115" rx="50" ry="42" fill="#4ade80"/>
+    <circle cx="185" cy="95" r="55" fill="#86efac"/>
+    <circle cx="198" cy="82" r="14" fill="#fff"/>
+    <circle cx="203" cy="82" r="7" fill="#0f172a"/>
+    <rect x="20" y="30" rx="12" width="200" height="44" fill="#0f172a" opacity="0.85"/>
+    <text x="120" y="62" text-anchor="middle" fill="#fef08a" font-family="monospace" font-size="28" font-weight="700">TYPE CAT</text>
+  </g>
+  <text x="80" y="560" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="22">
+  Open source · Learn to type by defeating silly snakes
+  </text>
+</svg>

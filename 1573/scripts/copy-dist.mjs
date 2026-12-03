@@ -15,6 +15,9 @@ const keep = new Set([
   "tsconfig.node.json",
   "README.md",
   "LICENSE",
+  "index.source.html",
+  "public",
+  ".gitignore",
 ]);
 
 for (const name of readdirSync(root)) {

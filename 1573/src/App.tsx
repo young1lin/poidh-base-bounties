@@ -84,7 +84,7 @@ function HowToIllustration() {
 }
 
 export default function App() {
-  const { snapshot, actions } = useGameLoop();
+  const { snapshot, actions, renderSerial } = useGameLoop();
   const tier = tierForWave(snapshot.wave);
 
   return (
@@ -138,7 +138,7 @@ export default function App() {
         </div>
 
         <div className="relative aspect-[16/10] max-h-[min(58vh,560px)] w-full overflow-hidden rounded-2xl border-4 border-emerald-500/30 bg-slate-800 shadow-lg shadow-emerald-900/20">
-          <GameCanvas snapshot={snapshot} showHud />
+          <GameCanvas snapshot={snapshot} showHud renderSerial={renderSerial} />
 
           {snapshot.phase === "menu" && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/88 px-4 py-4 text-center">
