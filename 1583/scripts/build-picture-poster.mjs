@@ -21,7 +21,7 @@ const rnd = seeded(1583);
 const grass = [];
 for (let i = 0; i < 380; i++) {
   const x = rnd() * W;
-  const y = 1180 + rnd() * 680;
+  const y = 1180 + rnd() * 580;
   const h = 14 + rnd() * 32;
   const b = (rnd() - 0.5) * 16;
   grass.push(
@@ -32,7 +32,7 @@ for (let i = 0; i < 380; i++) {
 const flowers = [];
 for (let i = 0; i < 90; i++) {
   const x = rnd() * W;
-  const y = 1200 + rnd() * 650;
+  const y = 1200 + rnd() * 580;
   const r = 3 + rnd() * 5;
   const c = ["#f4a5b8", "#ffd27d", "#a8e6cf", "#e85d4c", "#cdb4ff"][Math.floor(rnd() * 5)];
   flowers.push(
@@ -47,9 +47,13 @@ for (let i = 0; i < 70; i++) {
   );
 }
 
-const characterInner = readFileSync(join(root, "design", "character.svg"), "utf8")
+const charRaw = readFileSync(join(root, "design", "character.svg"), "utf8");
+const charDefs = (charRaw.match(/<defs>([\s\S]*?)<\/defs>/)?.[1] ?? "").trim();
+const characterInner = charRaw
   .replace(/<svg[^>]*>/, "")
-  .replace(/<\/svg>\s*$/, "");
+  .replace(/<defs>[\s\S]*?<\/defs>/, "")
+  .replace(/<\/svg>\s*$/, "")
+  .trim();
 
 const stones = [
   { x: 680, y: 1535, rot: -5, word: "Look", path: "M-58 -18 L52 -28 L68 8 L38 32 L-45 26 Z" },
@@ -131,6 +135,10 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
       <stop offset="100%" stop-color="#ff7a18" stop-opacity="0"/>
     </radialGradient>
     <filter id="softBlur"><feGaussianBlur stdDeviation="18"/></filter>
+    ${charDefs}
+    <clipPath id="meadowClip">
+      <rect x="0" y="0" width="${W}" height="1788"/>
+    </clipPath>
     <filter id="grain">
       <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" result="n"/>
       <feColorMatrix values="0 0 0 0 0.92  0 0 0 0 0.9  0 0 0 0 0.86  0 0 0 0.055 0" in="n"/>
@@ -177,6 +185,7 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     </g>
     <text class="skyCap" x="1235" y="560" text-anchor="middle">You hold the string</text>
 
+    <g clip-path="url(#meadowClip)">
     <!-- Hills — illustration only, no labels on ridges -->
     <path d="M-40 880 C280 760 520 840 780 780 S1200 820 1500 760 S1760 800 1840 780 L1840 1180 L-40 1180 Z" fill="url(#hillFar)"/>
     <path d="M-40 1080 C360 960 680 1080 960 980 S1340 920 1840 1000 L1840 1360 L-40 1360 Z" fill="url(#hillMid)"/>
@@ -219,16 +228,17 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
       fill="none" stroke="#9ed8f0" stroke-width="12" opacity="0.7" stroke-linecap="round"/>
 
     <!-- Lantern light pool (under character) -->
-    <ellipse cx="560" cy="1560" rx="260" ry="200" fill="url(#lanternPool)" filter="url(#softBlur)" opacity="0.85"/>
+    <ellipse cx="560" cy="1520" rx="240" ry="170" fill="url(#lanternPool)" opacity="0.75"/>
 
     <!-- Child -->
-    <g transform="translate(300, 1475) scale(1.02)">
+    <g transform="translate(285, 1210) scale(0.92)">
       ${characterInner}
+    </g>
     </g>
 
     <!-- Meadow caption band — all essay + escape copy, fully legible -->
-    <path d="M0 1885 Q450 1845 900 1875 T1800 1860 L1800 ${H - 55} L0 ${H - 55} Z" fill="#1b3428" opacity="0.94"/>
-    <path d="M0 1885 Q450 1845 900 1875 T1800 1860" fill="none" stroke="#6fb17a" stroke-width="3" opacity="0.5"/>
+    <path d="M0 1800 Q420 1760 900 1790 T1800 1775 L1800 ${H - 55} L0 ${H - 55} Z" fill="#1b3428"/>
+    <path d="M0 1800 Q420 1760 900 1790 T1800 1775" fill="none" stroke="#6fb17a" stroke-width="3" opacity="0.45"/>
 
     ${captionMarkup}
 
@@ -237,4 +247,4 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
 </svg>`;
 
 writeFileSync(join(root, "design", "poster-source.svg"), svg.trim() + "\n", "utf8");
-console.log("Wrote poster-source.svg (v3 picture-book composition)");
+console.log("Wrote poster-source.svg (v4 character + clip)");
