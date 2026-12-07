@@ -718,16 +718,17 @@
     <g id="child-figure" transform="translate(285, 1205) scale(0.92)">
       <path d="M310 95 Q390 40 420 25" fill="none" stroke="#efe6d6" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
 
-  <!-- boots under long coat (tops tucked under hem) -->
+  <!-- boot soles (tops hidden under coat hem) -->
   <g id="legs">
-    <path d="M132 444 L158 452 L150 478 L122 470 Z" fill="#4a3224"/>
-    <path d="M192 442 L224 450 L216 478 L186 470 Z" fill="#3d2918"/>
-    <path d="M124 470 L150 478 L146 486 L120 482 Z" fill="#6b4423"/>
-    <path d="M186 468 L218 478 L214 486 L186 482 Z" fill="#654629"/>
+    <path d="M126 458 L154 466 L148 488 L118 480 Z" fill="#4a3224"/>
+    <path d="M194 456 L226 464 L220 488 L188 480 Z" fill="#3d2918"/>
+    <path d="M118 480 L146 488 L142 494 L114 490 Z" fill="#6b4423"/>
+    <path d="M188 478 L220 488 L216 494 L186 490 Z" fill="#654629"/>
   </g>
 
-  <path d="M78 172 Q210 108 332 172 L368 378 Q304 452 210 458 Q116 452 52 378 Z" fill="url(#charCoatG)"/>
-  <path d="M92 400 Q210 430 328 400" fill="none" stroke="#1a4540" stroke-width="2" opacity="0.35"/>
+  <path d="M118 432 L262 432 L274 476 L248 486 L172 486 L106 476 Z" fill="url(#charCoatG)"/>
+  <path d="M78 172 Q210 108 332 172 L368 372 Q322 458 210 466 Q98 458 52 372 Z" fill="url(#charCoatG)"/>
+  <path d="M92 398 Q210 438 328 398" fill="none" stroke="#1a4540" stroke-width="2" opacity="0.35"/>
   <circle cx="195" cy="248" r="7" fill="#ffe08a"/>
   <circle cx="195" cy="280" r="7" fill="#ffe08a"/>
   <circle cx="195" cy="312" r="7" fill="#ffe08a"/>
