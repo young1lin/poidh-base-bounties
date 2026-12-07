@@ -8,25 +8,8 @@ const artifacts = "/opt/cursor/artifacts";
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ deviceScaleFactor: 2 });
-
 await page.setViewportSize({ width: 1280, height: 900 });
-await page.goto(`file://${join(root, "index.html")}`, { waitUntil: "networkidle" });
+await page.goto(`file://${join(root, "index.html")}`, { waitUntil: "domcontentloaded" });
 await page.screenshot({ path: join(artifacts, "1583-landing-page.png"), fullPage: true });
-
-await page.goto(`file://${join(root, "poster-preview.png")}`);
-await page.setViewportSize({ width: 900, height: 1200 });
-await page.screenshot({ path: join(artifacts, "1583-poster-glance.png") });
-
-// Detail crop from full poster - use img element
-await page.setContent(`
-  <style>body{margin:0;background:#111} img{width:100%;height:auto;display:block}</style>
-  <img src="file://${join(root, "poster-preview.png")}" />
-`);
-await page.evaluate(() => window.scrollTo(0, 420));
-await page.screenshot({
-  path: join(artifacts, "1583-poster-detail.png"),
-  clip: { x: 80, y: 200, width: 740, height: 520 },
-});
-
 await browser.close();
-console.log("Screenshots saved to", artifacts);
+console.log("Landing screenshot saved");

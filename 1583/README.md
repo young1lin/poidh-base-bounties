@@ -17,7 +17,7 @@ Kids bedroom poster adapting ideas from [George Mack’s High Agency](https://ww
 
 - `design/poster-source.svg` — editable vector master (1800×2400 user units = 18×24″ at 100 px/in)
 - `design/og-source.svg` — Open Graph artwork
-- `scripts/build-poster-svg.mjs` — regenerates `poster-source.svg`
+- `scripts/build-picture-poster.mjs` — regenerates hand-drawn `poster-source.svg` (Rough.js)
 - `scripts/export-assets.mjs` — renders PNG/PDF via `@resvg/resvg-js`
 
 ## Fonts (SIL Open Font License)
