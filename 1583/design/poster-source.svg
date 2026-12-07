@@ -43,7 +43,7 @@
       <stop offset="100%" stop-color="#1f5c55"/>
     </linearGradient>
     <clipPath id="meadowClip">
-      <rect x="0" y="0" width="1800" height="1795"/>
+      <rect x="0" y="0" width="1800" height="1788"/>
     </clipPath>
     <filter id="grain">
       <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" result="n"/>
@@ -713,58 +713,51 @@
     <path d="M-20 1810 Q280 1765 520 1825 T940 1790 T1380 1845 T1840 1805"
       fill="none" stroke="#9ed8f0" stroke-width="12" opacity="0.7" stroke-linecap="round"/>
 
-    <!-- Lantern light pool (under character) -->
-    <ellipse cx="560" cy="1520" rx="240" ry="170" fill="url(#lanternPool)" opacity="0.75"/>
+    <ellipse cx="545" cy="1595" rx="230" ry="165" fill="url(#lanternPool)" opacity="0.72"/>
 
-    <!-- Child -->
-    <g transform="translate(285, 1210) scale(0.92)">
+    <g id="child-figure" transform="translate(285, 1205) scale(0.92)">
       <path d="M310 95 Q390 40 420 25" fill="none" stroke="#efe6d6" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
 
-  <path d="M120 392 L98 455 L122 460 L142 398 Z" fill="#4a3224"/>
-  <path d="M128 448 L158 455 L162 432 L136 426 Z" fill="#6b4423"/>
-  <path d="M198 388 L186 452 L214 458 L226 396 Z" fill="#3d2918"/>
-  <path d="M190 442 L222 450 L226 424 L198 418 Z" fill="#654629"/>
+  <!-- boots under long coat (tops tucked under hem) -->
+  <g id="legs">
+    <path d="M132 444 L158 452 L150 478 L122 470 Z" fill="#4a3224"/>
+    <path d="M192 442 L224 450 L216 478 L186 470 Z" fill="#3d2918"/>
+    <path d="M124 470 L150 478 L146 486 L120 482 Z" fill="#6b4423"/>
+    <path d="M186 468 L218 478 L214 486 L186 482 Z" fill="#654629"/>
+  </g>
 
-  <path d="M80 175 Q210 110 330 175 L345 340 Q210 395 70 330 Z" fill="url(#charCoatG)"/>
-  <circle cx="195" cy="252" r="7" fill="#ffe08a"/>
-  <circle cx="195" cy="284" r="7" fill="#ffe08a"/>
-  <circle cx="195" cy="316" r="7" fill="#ffe08a"/>
-  <path d="M250 210 Q310 245 295 310 Q265 280 240 245 Z" fill="#d94841"/>
+  <path d="M78 172 Q210 108 332 172 L368 378 Q304 452 210 458 Q116 452 52 378 Z" fill="url(#charCoatG)"/>
+  <path d="M92 400 Q210 430 328 400" fill="none" stroke="#1a4540" stroke-width="2" opacity="0.35"/>
+  <circle cx="195" cy="248" r="7" fill="#ffe08a"/>
+  <circle cx="195" cy="280" r="7" fill="#ffe08a"/>
+  <circle cx="195" cy="312" r="7" fill="#ffe08a"/>
+  <path d="M248 208 Q308 242 292 306 Q262 276 238 242 Z" fill="#d94841"/>
 
-  <path d="M95 210 Q55 195 45 145" stroke="#e8b898" stroke-width="22" stroke-linecap="round" fill="none"/>
-  <path d="M305 215 Q355 190 335 120" stroke="#e8b898" stroke-width="20" stroke-linecap="round" fill="none"/>
-  <g transform="translate(318, 78)">
+  <path d="M92 208 Q52 193 42 143" stroke="#e8b898" stroke-width="22" stroke-linecap="round" fill="none"/>
+  <path d="M302 212 Q352 187 332 117" stroke="#e8b898" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <g transform="translate(315, 75)">
     <rect x="4" y="0" width="40" height="54" rx="5" fill="#2a3d50"/>
     <rect x="10" y="6" width="28" height="40" rx="4" fill="#fff2b8"/>
     <path d="M10 6 L24 -14 L38 6" fill="#5c4033"/>
     <line x1="24" y1="-14" x2="24" y2="-26" stroke="#5c4033" stroke-width="3"/>
   </g>
-  <ellipse cx="338" cy="128" rx="14" ry="18" fill="#6b3d3d"/>
+  <ellipse cx="335" cy="125" rx="14" ry="18" fill="#6b3d3d"/>
 
-  <!-- head -->
   <ellipse cx="205" cy="115" rx="72" ry="76" fill="#f0c4a8"/>
-
-  <!-- side curls only (temple zone) -->
   <path d="M140 100 Q132 122 138 142 Q146 118 150 102 Z" fill="#4a3224"/>
   <path d="M270 100 Q278 122 272 142 Q264 118 260 102 Z" fill="#4a3224"/>
-
   <ellipse cx="170" cy="132" rx="18" ry="12" fill="url(#charCheek)"/>
   <ellipse cx="240" cy="132" rx="18" ry="12" fill="url(#charCheek)"/>
-
   <path d="M162 92 Q175 86 188 92" fill="none" stroke="#3d2914" stroke-width="2.8" stroke-linecap="round"/>
   <path d="M222 92 Q235 86 248 92" fill="none" stroke="#3d2914" stroke-width="2.8" stroke-linecap="round"/>
-
   <ellipse cx="174" cy="112" rx="9" ry="11" fill="#fff"/>
   <ellipse cx="174" cy="114" rx="6" ry="7.5" fill="#2a3d50"/>
   <circle cx="176" cy="110" r="2" fill="#fff"/>
   <ellipse cx="236" cy="112" rx="9" ry="11" fill="#fff"/>
   <ellipse cx="236" cy="114" rx="6" ry="7.5" fill="#2a3d50"/>
   <circle cx="238" cy="110" r="2" fill="#fff"/>
-
   <circle cx="205" cy="132" r="5" fill="#e0a090" opacity="0.85"/>
   <path d="M182 150 Q205 164 228 150" fill="none" stroke="#c97b5d" stroke-width="3.2" stroke-linecap="round"/>
-
-  <!-- hat cap + pom (sits high; no brim over face) -->
   <ellipse cx="205" cy="48" rx="58" ry="26" fill="#c94c3d"/>
   <circle cx="205" cy="22" r="13" fill="#f5f0e8"/>
     </g>

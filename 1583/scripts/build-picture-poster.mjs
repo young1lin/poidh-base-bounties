@@ -227,11 +227,9 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
     <path d="M-20 1810 Q280 1765 520 1825 T940 1790 T1380 1845 T1840 1805"
       fill="none" stroke="#9ed8f0" stroke-width="12" opacity="0.7" stroke-linecap="round"/>
 
-    <!-- Lantern light pool (under character) -->
-    <ellipse cx="560" cy="1520" rx="240" ry="170" fill="url(#lanternPool)" opacity="0.75"/>
+    <ellipse cx="545" cy="1595" rx="230" ry="165" fill="url(#lanternPool)" opacity="0.72"/>
 
-    <!-- Child -->
-    <g transform="translate(285, 1210) scale(0.92)">
+    <g id="child-figure" transform="translate(285, 1205) scale(0.92)">
       ${characterInner}
     </g>
     </g>
@@ -247,4 +245,4 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
 </svg>`;
 
 writeFileSync(join(root, "design", "poster-source.svg"), svg.trim() + "\n", "utf8");
-console.log("Wrote poster-source.svg (v4 character + clip)");
+console.log("Wrote poster-source.svg (v5 legs rigged)");
