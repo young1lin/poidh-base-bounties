@@ -1,0 +1,14 @@
+{
+  "name": "poidh-1583-poster",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:poster": "node scripts/build-poster-svg.mjs && node scripts/export-assets.mjs",
+    "export": "node scripts/export-assets.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.49.0"
+  }
+}
