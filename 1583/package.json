@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build:poster": "node scripts/build-picture-poster.mjs && node scripts/export-assets.mjs",
+    "prepare:art": "node scripts/prepare-illustration.mjs",
     "export": "node scripts/export-assets.mjs"
   },
   "dependencies": {
@@ -11,6 +12,7 @@
     "jsdom": "^31.0.1",
     "pdf-lib": "^1.17.1",
     "playwright": "^1.49.0",
-    "roughjs": "^4.6.6"
+    "roughjs": "^4.6.6",
+    "sharp": "^0.33.5"
   }
 }

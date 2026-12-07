@@ -15,16 +15,19 @@ Kids bedroom poster adapting ideas from [George Mack’s High Agency](https://ww
 
 ## Design source
 
-- `design/poster-source.svg` — editable vector master (1800×2400 user units = 18×24″ at 100 px/in)
-- `design/character.svg` — picture-book child + lantern (composed into the poster)
-- `design/og-source.svg` — Open Graph artwork
-- `scripts/build-picture-poster.mjs` — regenerates hand-drawn `poster-source.svg` (Rough.js)
-- `scripts/export-assets.mjs` — renders PNG/PDF via `@resvg/resvg-js`
+- `design/illustration-source.jpg` — original painterly illustration (regenerate via build)
+- `design/illustration-logical.png` — 1800×2400 art plate for SVG preview
+- `design/poster-source.svg` — art plate + vector typography (title, captions, credit)
+- `design/poster-overlay.svg` — type/caption layer only (used at export)
+- `design/character.svg` — character reference plate (`character-reference.png`)
+- `scripts/prepare-illustration.mjs` — upscale art to print resolution
+- `scripts/build-picture-poster.mjs` — assembles SVG + character reference
+- `scripts/export-assets.mjs` — composites raster art with sharp type overlay → PNG/PDF
 
 ## Fonts (SIL Open Font License)
 
-- [Fraunces](https://fonts.google.com/specimen/Fraunces) — `assets/fonts/Fraunces-Variable.ttf`
-- [Nunito](https://fonts.google.com/specimen/Nunito) — `assets/fonts/Nunito-Variable.ttf`
+- [Fraunces](https://fonts.google.com/specimen/Fraunces) — title
+- [Nunito](https://fonts.google.com/specimen/Nunito) — captions & UI
 
 ## Rebuild
 
@@ -33,6 +36,8 @@ cd 1583
 npm install
 npm run build:poster
 ```
+
+Replace `design/illustration-source.jpg` to swap the painting; typography and captions stay in SVG.
 
 ## Bounty
 

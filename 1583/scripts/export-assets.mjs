@@ -3,6 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 import { PDFDocument } from "pdf-lib";
+import sharp from "sharp";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -27,6 +28,20 @@ function renderSvg(svgPath, width, options = {}) {
     ...options,
   });
   return resvg.render().asPng();
+}
+
+async function renderPosterPng(width) {
+  const height = Math.round((width * 4) / 3);
+  const overlaySvg = join(designDir, "poster-overlay.svg");
+  const art = await sharp(join(designDir, "illustration-print.png"))
+    .resize(width, height)
+    .png()
+    .toBuffer();
+  const overlay = renderSvg(overlaySvg, width);
+  return sharp(art)
+    .composite([{ input: overlay, blend: "over" }])
+    .png()
+    .toBuffer();
 }
 
 async function pngToPdf(pngBytes, widthIn, heightIn, outPath, bleedIn = 0) {
@@ -83,10 +98,9 @@ function buildOgSvg() {
 async function main() {
   mkdirSync(designDir, { recursive: true });
 
-  const posterSvg = join(designDir, "poster-source.svg");
-  const png = renderSvg(posterSvg, 5400);
+  const png = await renderPosterPng(5400);
   writeFileSync(join(outDir, "poster.png"), png);
-  writeFileSync(join(outDir, "poster-preview.png"), renderSvg(posterSvg, 900));
+  writeFileSync(join(outDir, "poster-preview.png"), await renderPosterPng(900));
 
   writeFileSync(join(outDir, "poster-bleed.png"), png);
 
@@ -95,6 +109,18 @@ async function main() {
 
   const ogPath = buildOgSvg();
   writeFileSync(join(outDir, "og-image.png"), renderSvg(ogPath, 1200));
+
+  // OG preview from finished poster top
+  try {
+    const { default: sharp } = await import("sharp");
+    await sharp(join(outDir, "poster.png"))
+      .extract({ left: 0, top: 0, width: 5400, height: 2820 })
+      .resize(1200, 630, { fit: "cover", position: "top" })
+      .png()
+      .toFile(join(outDir, "og-image.png"));
+  } catch {
+    /* keep vector OG fallback */
+  }
 
   console.log(
     "Exported poster.png (5400×7200), poster.pdf, poster-bleed.pdf, og-image.png (1200×630)",
